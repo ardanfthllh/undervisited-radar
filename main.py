@@ -128,11 +128,8 @@ def margin(feat, growth_cap, dur_cap):
     dur = max(4.0, min(dur_cap, dur))
     rate = feat["rate"]
     projected = 0.0
-    level = rate
     for t in range(1, 31):
-        if t <= dur:
-            level = rate * ((1.0 + g) ** t)
-        projected += level
+        projected += rate * ((1.0 + g) ** min(t, dur))
     return (feat["visits"] + projected) / TARGET
 
 
